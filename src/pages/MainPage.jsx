@@ -1691,9 +1691,7 @@ export default function MainPage() {
           DESIGNED &amp; BUILT BY THEJA KUMAR · 2026
         </span>
 
-        <a className="back-home" href="#home" aria-label="Back to top">
-          <ChevronUp size={17} />
-        </a>
+        
       </footer>
 
       {showTop && (
