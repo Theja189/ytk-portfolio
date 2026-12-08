@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ytk-ink: #030806;
+  --ytk-green: #55e6a4;
+  --ytk-soft: #b5c9bf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ytk-loader {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  background:
+    radial-gradient(
+      ellipse at 52% 48%,
+      #09251a 0%,
+      #04110c 38%,
+      #020604 78%
+    );
+
+  color: #f3faf6;
+  font-family: 'Manrope', sans-serif;
+}
+
+/* 3D Scene */
+
+.ytk-loader__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  opacity: 0.98;
+  pointer-events: none;
+}
+
+.ytk-loader__scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Cinematic overlay */
+
+.ytk-loader__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 18%,
+      rgba(1, 6, 4, 0.28) 62%,
+      rgba(0, 0, 0, 0.82) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.32),
+      transparent 30%,
+      transparent 70%,
+      rgba(0, 0, 0, 0.3)
+    );
+}
+
+/* Film grain */
+
+.ytk-loader__grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.055;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* Background grid */
+
+.ytk-loader__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(
+      rgba(92, 205, 151, 0.12) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(92, 205, 151, 0.12) 1px,
+      transparent 1px
+    );
+
+  background-size: 76px 76px;
+
+  mask-image:
+    linear-gradient(
+      transparent,
+      #000 20%,
+      #000 80%,
+      transparent
+    );
+}
+
+/* Header */
+
+.ytk-loader__header {
+  position: absolute;
+  top: clamp(24px, 4.5vh, 48px);
+  left: clamp(24px, 5vw, 76px);
+  right: clamp(24px, 5vw, 76px);
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  z-index: 5;
+}
+
+.ytk-loader__brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ytk-loader__monogram {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #e9fff3;
+}
+
+.ytk-loader__brand-divider {
+  width: 1px;
+  height: 19px;
+  background: rgba(153, 232, 190, 0.36);
+}
+
+.ytk-loader__portfolio {
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 0.3em;
+  color: #a7c3b4;
+}
+
+/* Center content */
+
+.ytk-loader__center {
+  position: relative;
+  z-index: 2;
+
+  width: min(90vw, 1100px);
+  min-height: 310px;
+
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  padding: 50px 12px 70px;
+}
+
+.ytk-loader__stage,
+.ytk-loader__name-block {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Word reveal */
+
+.ytk-loader__word-window {
+  overflow: hidden;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 0.04em 0.08em;
+}
+
+.ytk-loader__word {
+  margin: 0;
+
+  font-size: clamp(42px, 8.4vw, 112px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+
+  color: #f4fff8;
+
+  text-shadow:
+    0 0 34px rgba(68, 231, 157, 0.12);
+
+  white-space: nowrap;
+  will-change: clip-path;
+}
+
+/* Captions */
+
+.ytk-loader__caption {
+  margin: 22px 0 0;
+
+  color: #b1c9bc;
+  font-size: clamp(11px, 1.25vw, 15px);
+  letter-spacing: 0.11em;
+  font-weight: 400;
+}
+
+/* Name introduction */
+
+.ytk-loader__name-block {
+  pointer-events: none;
+}
+
+.ytk-loader__intro {
+  margin: 0 0 19px;
+
+  color: #78e8ad;
+
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 0.42em;
+}
+
+.ytk-loader__name {
+  margin: 0;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0.035em;
+}
+
+/* YARASI */
+
+.ytk-loader__name--first {
+  font-size: clamp(50px, 8.8vw, 116px);
+  color: #f5fff9;
+}
+
+/* THEJA KUMAR - Slightly bigger */
+
+.ytk-loader__name--last {
+  margin-top: 8px;
+
+  font-size: clamp(40px, 7vw, 90px);
+
+  color: #65e8a9;
+
+  text-shadow:
+    0 0 36px rgba(63, 228, 151, 0.18);
+}
+
+/* Subtitle */
+
+.ytk-loader__subtitle {
+  margin: 25px 0 0;
+
+  color: #d2e4da;
+
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+}
+
+.ytk-loader__subtitle span {
+  color: #62e7a5;
+  padding: 0 5px;
+}
+
+/* Footer */
+
+.ytk-loader__footer {
+  position: absolute;
+
+  bottom: clamp(25px, 4.5vh, 46px);
+  left: clamp(24px, 5vw, 76px);
+  right: clamp(24px, 5vw, 76px);
+
+  z-index: 5;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: #9bb6a7;
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+}
+
+.ytk-loader__footer-label i {
+  color: #4edb98;
+  font-style: normal;
+  padding: 0 7px;
+}
+
+.ytk-loader__year {
+  color: #d3e9dc;
+}
+
+/* Progress bar */
+
+.ytk-loader__progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  height: 2px;
+
+  background: rgba(91, 185, 135, 0.12);
+
+  z-index: 6;
+  overflow: hidden;
+}
+
+.ytk-loader__progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  transform: scaleX(0);
+
+  background:
+    linear-gradient(
+      90deg,
+      #137c4e,
+      #8affc2 55%,
+      #27b878
+    );
+
+  box-shadow: 0 0 14px #52e8a2;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 640px) {
+  .ytk-loader__center {
+    min-height: 260px;
+    width: 94vw;
+  }
+
+  .ytk-loader__word {
+    letter-spacing: 0.025em;
+  }
+
+  .ytk-loader__caption {
+    max-width: 84vw;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+  }
+
+  .ytk-loader__name--last {
+    font-size: clamp(32px, 8.2vw, 48px);
+  }
+
+  .ytk-loader__subtitle {
+    max-width: 86vw;
+    line-height: 1.8;
+    letter-spacing: 0.12em;
+  }
+
+  .ytk-loader__footer {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .ytk-loader__footer-label i {
+    padding: 0 3px;
+  }
+
+  .ytk-loader__portfolio {
+    letter-spacing: 0.2em;
+  }
+}
+
+/* Reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+  .ytk-loader__scene {
+    opacity: 0.6;
+  }
+}
